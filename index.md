@@ -54,9 +54,19 @@ evaluation on a held-out test set.
   linear regression to about **0.78** for the polynomial and Ridge models, which
   predict an unseen sale with a typical error of about **$181,000** (RMSE).
 - The model is weakest at the top of the market: the residual plot fans out for
-  expensive homes, which is documented as the main limitation.
+  expensive homes, which is documented as the main limitation below.
 
 ![Residuals vs predicted price of the Ridge model](assets/residuals.png)
+
+**Limitation.** The model is trained on one year of sales in a single housing
+market (King County, 2014-2015). It has learned that market's price levels rather
+than a timeless relationship, so it should not be applied to other regions or to
+a different market phase; the strong correlation among the size-related variables
+also makes individual linear coefficients unstable.
+
+**Reproducibility.** The project repository records the dataset source and
+licence, the pinned dependencies (`requirements.txt`), and the commands needed to
+re-run the notebook and regenerate every figure and the model-comparison table.
 
 **Project artifacts.**
 
